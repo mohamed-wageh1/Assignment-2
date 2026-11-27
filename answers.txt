@@ -1,0 +1,102 @@
+Assignment 2 
+
+Mohamed Wageh 24100445 
+
+1- 
+
+The first code is a process creation using the function fork() for creating a new process named "child process" from a parent process 
+
+#include <stdio.h> 
+
+#include <unistd.h> 
+
+int main() { 
+
+pid_t pid = fork(); -> usign the parent process to fork form it the child process 
+
+if (pid == 0) { 
+
+printf("This is the child process. PID: %d\n", getpid()); 0 -> if its = 0 then its the child if bigger then its the parent else then there is an error 
+
+} else if (pid > 0) { 
+
+printf("This is the parent process. PID: %d\n", getpid()); 
+
+} else { 
+
+printf("Fork failed!\n"); 
+
+} 
+
+return 0; 
+
+} 
+
+Task: Compile the program 
+
+gcc process_creation.c -o process_creation 
+
+./process_creation 
+
+
+The second  
+
+A program prints hello world 
+
+File 1: “ file1.c ”: 
+
+#include <stdio.h> -> library providing printf function 
+
+void hello() { 
+
+printf("Hello from file1!\n"); -> print function and the "/n" to break a line 
+
+} 
+
+File 2: “ file2.c ”: 
+
+void hello(); ->  a void function will later be linked to the first file to print "hello world" 
+
+int main() { 
+
+hello(); 
+
+return 0; 
+
+} 
+
+gcc file1.c file2.c -o output_program    ./output_program 
+
+
+The third code sample 
+#include <stdio.h> 
+
+int main() { 
+
+printf("This is a simple program.\n"); 
+
+return 0; 
+
+} 
+
+Compile the program: 
+
+gcc simple_program.c -o simple_program 
+
+Use ldd to list the dynamic libraries: 
+
+ldd simple_program -> displays the shared libraries that the exe uses 
+
+2-  
+
+• Explain what is the job of the Linker. 
+
+The linker combines multible compiled files together as one program 
+
+ 
+
+• Explain what is the job of the Loade 
+
+The loader loads the program and its libraries into the memory so it can run 
+
+ 
